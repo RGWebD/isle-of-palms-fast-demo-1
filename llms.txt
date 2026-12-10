@@ -1,0 +1,53 @@
+# Isle of Palms Marine
+
+> Full-service boat repair shop and authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealer in Green Cove Springs, Florida, in operation since 2001.
+
+- Address: 3265 US Highway 17, Green Cove Springs, FL 32043
+- Phone: (904) 215-0909
+- Email: jason@isleofpalmsmarine.com
+- Hours: Monday–Friday 8:00 AM–5:00 PM; closed Saturday and Sunday
+- Google Business Profile: https://www.google.com/maps?cid=14728007235972872979
+- Facebook: https://www.facebook.com/IsleOfPalmsOfOrangeParkInc
+- Rating: 4.7 stars on Google
+
+## Services
+- Service & maintenance: Routine maintenance on Mercury, MerCruiser, Yamaha and Volvo Penta, done by factory-trained technicians so you get the most from your engine.
+- Diagnose & repair: Running issues found and fixed with factory diagnostic systems and the specialized tools today’s marine engines need.
+- Repower: Ready for a new motor? New Yamaha and Mercury outboards, sold, rigged and backed by the shop that services them.
+- Fuel injector cleaning: Cleaning and flow testing that gets your injectors back into spec, so you don’t have to buy new ones.
+- The proper prop: Help finding the right propeller for how you run your boat, whether you fish or cruise.
+- Electronics & rigging: Installs for Garmin, Humminbird, Lowrance and Fusion electronics, Power-Pole anchors and trolling motors.
+- Fiberglass & gelcoat: Fiberglass and gelcoat repairs to put the hull back in shape.
+- Detailing: Have your boat detailed while it’s in the shop.
+- Parts & accessories: Parts, batteries, electronics and trailers. Ask, and we’ll order what you need.
+
+## Pages
+- [Home](https://rgwebd.github.io/isle-of-palms-fast-demo-1/)
+- [Services](https://rgwebd.github.io/isle-of-palms-fast-demo-1/services.html)
+- [Repower](https://rgwebd.github.io/isle-of-palms-fast-demo-1/repower.html)
+- [About](https://rgwebd.github.io/isle-of-palms-fast-demo-1/about.html)
+- [Gallery](https://rgwebd.github.io/isle-of-palms-fast-demo-1/gallery.html)
+- [Reviews](https://rgwebd.github.io/isle-of-palms-fast-demo-1/reviews.html)
+- [Contact and FAQ](https://rgwebd.github.io/isle-of-palms-fast-demo-1/contact.html)
+
+## FAQ
+Q: What brands does Isle of Palms Marine work on?
+A: We are an authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealer, and our factory-trained technicians service all four.
+
+Q: What are your hours?
+A: Monday through Friday, 8:00 AM to 5:00 PM. We are closed Saturday and Sunday.
+
+Q: Where is the shop?
+A: 3265 US Highway 17 in Green Cove Springs, FL 32043, about a mile south of Knights Marina.
+
+Q: How do I schedule service?
+A: Call us at (904) 215-0909 and we’ll help you set up an appointment, or stop by the shop during business hours.
+
+Q: Can you repower my boat?
+A: Yes. We sell new Yamaha and Mercury outboards and handle the repower. Call or send us your boat details for a quote.
+
+Q: Do you clean fuel injectors?
+A: Yes. We clean and flow test fuel injectors in Green Cove Springs, so you can often skip buying new ones.
+
+Q: How long have you been in business?
+A: We have been in operation since 2001, and our technicians have more than 85 years of combined experience.
