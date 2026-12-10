@@ -321,19 +321,33 @@ def about():
 
 def gallery():
     h = head('gallery.html', f'Photo Gallery | {NAME}, Green Cove Springs, FL',
-        'Photos from the Isle of Palms Marine showroom and shop in Green Cove Springs, FL: new Yamaha outboards, Mercury CSI banners and the shop on US-17.',
+        'Photos from the Isle of Palms Marine showroom and service bays in Green Cove Springs, FL: new Yamaha and Mercury outboards, open powerheads, Mercury CSI banners and the shop on US-17.',
         crumbs=[('index.html','Home'),('gallery.html','Gallery')])
-    G=[('showroom','yamaha-f90.webp','New Yamaha outboard on a stand',443,590,'Yamaha F-series','-1deg'),
-       ('storefront','storefront-1333.webp','The Isle of Palms Marine building on US-17',1333,1000,'The shop on US-17','1deg'),
-       ('showroom','sho-vmax.webp','Yamaha V MAX SHO outboard',443,590,'V MAX SHO','.6deg'),
-       ('showroom','showroom-row.webp','Yamaha portable outboards lined up',443,590,'Portables in a row','-.8deg'),
-       ('shop','powerhead.webp','Outboard powerhead',206,206,'Under the cowling','1.2deg'),
-       ('showroom','yamaha-60.webp','Yamaha 60 with Mercury CSI banners behind',443,590,'Yamaha 60','-.4deg'),
-       ('shop','yamaha-2stroke.webp','Yamaha outboard with CSI award banners',206,206,'CSI banners','.8deg'),
-       ('storefront','front-door.webp','Store entrance with posted hours',206,206,'Front door','-1.2deg')]
-    figs=''.join(f'<figure data-c="{c}" style="--r:{r}" data-r><button type="button" aria-label="Open photo: {e(cap)}">{img(f,alt,w,hh,full=f)}</button><figcaption>{cap}</figcaption></figure>' for c,f,alt,w,hh,cap,r in G)
-    body=f'''{header('gallery.html')}<main id="main">{phero('Shop <span class="acc">photos.</span>','New motors on the showroom floor, the Mercury CSI banners and the shop on US-17.',[('index.html','Home'),('gallery.html','Gallery')],gauge())}
-<section class="sec"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{''.join(f'<button type="button" data-c="{c}" aria-pressed="{"true" if c=="all" else "false"}">{n}</button>' for c,n in [('all','All'),('showroom','Showroom'),('shop','Shop'),('storefront','Storefront')])}</div><div class="gal">{figs}</div></div></section>
+    G=[('showroom','yamaha-f90.webp','New Yamaha outboard on a stand',443,590,'Yamaha F-series','-1deg',None),
+       ('storefront','storefront-1333.webp','The Isle of Palms Marine building on US-17',1333,1000,'The shop on US-17','1deg',None),
+       ('shop','powerhead-side.webp','Outboard powerhead with the cowling removed, side view',825,1100,'Under the cowling','-.6deg','powerhead-side-600.webp'),
+       ('showroom','sho-vmax.webp','Yamaha V MAX SHO outboard',443,590,'V MAX SHO','.6deg',None),
+       ('showroom','mercury-proxs.webp','Mercury Pro XS outboard on display',1080,1080,'Mercury Pro XS','-.8deg','mercury-proxs-600.webp'),
+       ('shop','powerhead.webp','Outboard powerhead',206,206,'Powerhead detail','1.2deg',None),
+       ('showroom','yamaha-fourstroke-window.webp','Yamaha four-stroke outboard on a red stand by the showroom window',825,1100,'Yamaha four-stroke','1deg','yamaha-fourstroke-window-600.webp'),
+       ('storefront','front-door.webp','Store entrance with posted hours',206,206,'Front door','-1.2deg',None),
+       ('showroom','mercury-showroom-rows.webp','Rows of Mercury outboards lined up across the showroom',825,1100,'Mercury rows','.7deg','mercury-showroom-rows-600.webp'),
+       ('showroom','showroom-row.webp','Yamaha portable outboards lined up',443,590,'Portables in a row','-.8deg',None),
+       ('shop','powerhead-front.webp','Open outboard powerhead showing wiring and components',825,1100,'Open for service','-1deg','powerhead-front-600.webp'),
+       ('showroom','yamaha-60.webp','Yamaha 60 with Mercury CSI banners behind',443,590,'Yamaha 60','-.4deg',None),
+       ('showroom','mercury-portable-row.webp','Four Mercury portable outboards, 2.5 to 6 hp, on a display rack',1080,1080,'Portable Mercurys','.5deg','mercury-portable-row-600.webp'),
+       ('showroom','yamaha-portables-rack.webp','Yamaha portable outboards on a blue rack under CSI award banners',825,1100,'Portable Yamahas','-1deg','yamaha-portables-rack-600.webp'),
+       ('shop','powerhead-wiring.webp','Outboard powerhead close-up with wiring and electrical components',825,1100,'Wiring and components','.9deg','powerhead-wiring-600.webp'),
+       ('showroom','proxs-pair.webp','Two Mercury Pro XS outboards on red stands in the showroom',825,1100,'Pro XS pair','-1.1deg','proxs-pair-600.webp'),
+       ('showroom','yamaha-2stroke.webp','Yamaha outboard with CSI award banners',206,206,'CSI banners','.8deg',None),
+       ('showroom','showroom-floor.webp','Wide view of the showroom floor with outboards on stands',825,1100,'The showroom floor','1.2deg','showroom-floor-600.webp'),
+       ('showroom','mercury-portables.webp','Three Mercury portable outboards, 25, 20 and 15 hp',825,1100,'Mercury portables','-.5deg','mercury-portables-600.webp')]
+    def gfig(c,f,alt,w,hh,cap,r,small):
+        ss=f' srcset="assets/img/{small} 600w, assets/img/{f} {w}w" sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 380px"' if small else ''
+        return f'<figure data-c="{c}" style="--r:{r}" data-r><button type="button" aria-label="Open photo: {e(cap)}">{img(f,alt,w,hh,full=f).replace(">",ss+">",1)}</button><figcaption>{cap}</figcaption></figure>'
+    figs=''.join(gfig(*g) for g in G)
+    body=f'''{header('gallery.html')}<main id="main">{phero('Shop <span class="acc">photos.</span>','New Yamaha and Mercury outboards on the showroom floor, open powerheads in the service bay, our Mercury CSI banners and the shop on US-17.',[('index.html','Home'),('gallery.html','Gallery')],gauge())}
+<section class="sec"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{''.join(f'<button type="button" data-c="{c}" aria-pressed="{"true" if c=="all" else "false"}">{n}</button>' for c,n in [('all','All'),('showroom','Showroom'),('shop','Service bay'),('storefront','Storefront')])}</div><div class="gal">{figs}</div></div></section>
 <div class="tlb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><figure><img alt=""><figcaption></figcaption></figure><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
 {cta('Showroom')}</main>'''
     write('gallery.html', h+body+footer())
