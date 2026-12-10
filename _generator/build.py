@@ -3,7 +3,7 @@
 import json, os, shutil, sys, html
 OUT = sys.argv[1] if len(sys.argv) > 1 else '../site'
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = 'https://rgwebd.github.io/isle-of-palms-fast-demo-1/'
+BASE = 'https://rgwebd.github.io/isleofpalmsdemo2/'
 CID = '14728007235972872979'
 GBP = f'https://www.google.com/maps?cid={CID}'
 MAP = f'https://www.google.com/maps?cid={CID}&output=embed'

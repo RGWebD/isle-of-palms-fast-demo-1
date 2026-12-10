@@ -22,13 +22,13 @@
 - Parts & accessories: Parts, batteries, electronics and trailers. Ask, and we’ll order what you need.
 
 ## Pages
-- [Home](https://rgwebd.github.io/isle-of-palms-fast-demo-1/)
-- [Services](https://rgwebd.github.io/isle-of-palms-fast-demo-1/services.html)
-- [Repower](https://rgwebd.github.io/isle-of-palms-fast-demo-1/repower.html)
-- [About](https://rgwebd.github.io/isle-of-palms-fast-demo-1/about.html)
-- [Gallery](https://rgwebd.github.io/isle-of-palms-fast-demo-1/gallery.html)
-- [Reviews](https://rgwebd.github.io/isle-of-palms-fast-demo-1/reviews.html)
-- [Contact and FAQ](https://rgwebd.github.io/isle-of-palms-fast-demo-1/contact.html)
+- [Home](https://rgwebd.github.io/isleofpalmsdemo2/)
+- [Services](https://rgwebd.github.io/isleofpalmsdemo2/services.html)
+- [Repower](https://rgwebd.github.io/isleofpalmsdemo2/repower.html)
+- [About](https://rgwebd.github.io/isleofpalmsdemo2/about.html)
+- [Gallery](https://rgwebd.github.io/isleofpalmsdemo2/gallery.html)
+- [Reviews](https://rgwebd.github.io/isleofpalmsdemo2/reviews.html)
+- [Contact and FAQ](https://rgwebd.github.io/isleofpalmsdemo2/contact.html)
 
 ## FAQ
 Q: What brands does Isle of Palms Marine work on?
