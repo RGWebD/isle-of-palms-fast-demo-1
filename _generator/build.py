@@ -236,9 +236,9 @@ def home():
 <div class="mq" aria-hidden="true">{''.join('<span>Mercury</span><span>repowers</span><span>MerCruiser</span><span>tune-ups</span><span>Yamaha</span><span>props</span><span>Volvo Penta</span><span>electronics</span>' for _ in range(2))}</div>
 <p class="sr">Authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealer for repowers, tune-ups, props and electronics.</p></section>
 <section class="sec sand"><div class="wrap split"><div class="collage" aria-label="Photos of the shop">
-<figure class="snap tape" data-r>{img('storefront-800.webp','The Isle of Palms Marine service and sales building with roll-up bay doors on US-17',800,600)}<figcaption>The shop on US-17</figcaption></figure>
-<figure class="snap" data-r style="--d:1">{img('powerhead.webp','Outboard powerhead in the showroom',206,206)}<figcaption>Under the cowling</figcaption></figure>
-<figure class="snap tape" data-r style="--d:2">{img('front-door.webp','Front door of the store with posted hours and phone number',206,206)}<figcaption>Come on in</figcaption></figure></div>
+<figure class="snap tape" data-r>{img('storefront-800.webp','The Isle of Palms Marine service and sales building with roll-up bay doors on US-17',800,600)}</figure>
+<figure class="snap" data-r style="--d:1">{img('powerhead.webp','Outboard powerhead in the showroom',206,206)}</figure>
+<figure class="snap tape" data-r style="--d:2">{img('front-door.webp','Front door of the store with posted hours and phone number',206,206)}</figure></div>
 <div data-r><p class="kick">Who we are</p><h2>Boaters, <span class="acc">fixing boats.</span></h2>
 <h3 style="font-size:1.4rem;text-transform:none;font-family:var(--fb);font-weight:800;line-height:1.3">What is Isle of Palms Marine?</h3>
 <p class="lead">Isle of Palms Marine is a full-service boat shop and authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealer in Green Cove Springs, Florida. We’ve been in operation since 2001.</p>
@@ -258,50 +258,50 @@ def services():
         'Outboard and sterndrive maintenance, diagnostics, repowers, fuel injector cleaning, props, electronics installs, fiberglass and gelcoat repair, detailing and parts in Green Cove Springs, FL.',
         crumbs=[('index.html','Home'),('services.html','Services')],
         extra_ld=[{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in [FAQ[0],FAQ[3],FAQ[5]]]}])
-    # ---- services body: dark "logbook" feature rows (no card grid)
+    # ---- services body: alternating polaroid photo-and-text rows on the site's cream paper (no card grid)
     def pills(items): return '<ul class="pl">'+''.join(f'<li>{x}</li>' for x in items)+'</ul>'
     def ticks2(items): return '<ul class="tk">'+''.join(f'<li>{x}</li>' for x in items)+'</ul>'
-    BOOK=f'<a class="pill" href="contact.html">Book a service {ic("arrow")}</a>'
-    def row(n, sid, kick, title, lead, body, photo, alt, rev=False, extra=None):
-        ph = f'<figure class="fr-ph"><span class="fr-no">Log {n:02d}</span><img src="assets/img/{photo}-600.webp" srcset="assets/img/{photo}-600.webp 600w, assets/img/{photo}.webp 1000w" sizes="(max-width:900px) 92vw, 560px" alt="{e(alt)}" width="1000" height="750" loading="lazy" decoding="async"></figure>'
-        tx = f'<div class="fr-tx"><p class="lk">{kick}</p><h2>{title}</h2><p class="fr-lead">{lead}</p>{body}<div class="fr-act">{BOOK if extra is None else extra}</div></div>'
+    BOOK=f'<a class="btn" href="contact.html">Book a service {ic("arrow")}</a>'
+    def row(sid, kick, title, lead, body, photo, alt, rev=False, extra=None, tape=False):
+        ph = f'<figure class="fr-ph{" tape" if tape else ""}"><img src="assets/img/{photo}-600.webp" srcset="assets/img/{photo}-600.webp 600w, assets/img/{photo}.webp 1000w" sizes="(max-width:900px) 92vw, 560px" alt="{e(alt)}" width="1000" height="750" loading="lazy" decoding="async"></figure>'
+        tx = f'<div class="fr-tx"><p class="kick">{kick}</p><h2>{title}</h2><p class="fr-lead">{lead}</p>{body}<div class="fr-act">{BOOK if extra is None else extra}</div></div>'
         return f'<article class="fr{" rev" if rev else ""}" id="{sid}" data-r>{ph}{tx}</article>'
     rows = ''.join([
-      row(1,'maintenance','Log entry · Maintenance','Service &amp; maintenance','Routine maintenance on Mercury, MerCruiser, Yamaha and Volvo Penta engines, done by factory-trained technicians.',
+      row('maintenance','Maintenance','Service &amp; <span class="acc">maintenance</span>','Routine maintenance on Mercury, MerCruiser, Yamaha and Volvo Penta engines, done by factory-trained technicians.',
           '<p>Our highly trained technicians keep your engine in great working order for years, whether your goal is fishing or cruising. Give us a call and we’ll get you in and out of the shop efficiently, so you can get back to the water.</p>'+pills(['Mercury','MerCruiser','Yamaha','Volvo Penta']),
-          'svc-maint','Yamaha outboard on a stand in the Isle of Palms Marine showroom'),
-      row(2,'diagnostics','Log entry · Diagnostics','Diagnose &amp; repair','Running issues found and fixed with factory diagnostic systems and the specialized tools today’s marine engines need.',
+          'svc-maint','Yamaha outboard on a stand in the Isle of Palms Marine showroom',tape=True),
+      row('diagnostics','Diagnostics','Diagnose &amp; <span class="acc">repair</span>','Running issues found and fixed with factory diagnostic systems and the specialized tools today’s marine engines need.',
           '<p>You can’t do the right job on today’s sophisticated marine engines without the proper equipment. We call it the Three T’s: <strong>Talent, Technique and Tools</strong>.</p>'+ticks2(['Ongoing investment in Mercury’s specialized equipment, including its Computer Diagnostic System and diagnostic software.','Every Mercury tool is inventoried on a point-of-use visual indexing system that takes up nearly half a wall in our shop, so the right tool is always within reach.']),
-          'svc-diag','Mercury special-tool board with each tool labeled by powerhead and gear housing',rev=True,extra=''),
-      row(3,'repower','Log entry · Repower','Repower','Ready for a new motor? New Yamaha and Mercury outboards, sold, rigged and backed by the shop that services them.',
+          'svc-diag','Mercury special-tool board with each tool labeled by powerhead and gear housing',rev=True),
+      row('repower','Repower','Time to <span class="acc">repower?</span>','Ready for a new motor? New Yamaha and Mercury outboards, sold, rigged and backed by the shop that services them.',
           '<p>Our sales, financing, service and parts teams help with everything from choosing the right motor to ongoing maintenance and customization. We carry new and pre-owned inventory.</p>',
-          'svc-repower','New Mercury Pro XS outboard in the Isle of Palms Marine showroom',
-          extra=f'{BOOK}<a class="pill ghost" href="repower.html">Build a repower quote</a>'),
-      row(4,'injectors','Log entry · Fuel system','Fuel injector cleaning &amp; flow testing','Cleaning and flow testing that gets your injectors back into spec, so you don’t have to buy new ones.',
+          'svc-repower','New Mercury Pro XS outboard in the Isle of Palms Marine showroom',tape=True,
+          extra=f'{BOOK}<a class="btn ink" href="repower.html">Build a repower quote {ic("arrow")}</a>'),
+      row('injectors','Fuel system','Fuel injector <span class="acc">cleaning</span> &amp; flow testing','Cleaning and flow testing that gets your injectors back into spec, so you don’t have to buy new ones.',
           '<p>Even a slight buildup of deposits can restrict fuel flow or disrupt the spray pattern. Worn or dirty nozzles create “streamers” of liquid fuel that burn poorly and can cause hesitation, emissions and performance problems.</p>'+ticks2(['Tested for spray uniformity, angle and pattern.','Rotation speed and pulse width varied to simulate real running conditions.','Top-supply injectors can be reverse flushed to clean the injector and filter completely.','Leak tested to spec, then flow tested at idle, intermediate and high speed.']),
-          'svc-inj','Outboard powerhead opened up for service with wiring and orange connectors visible',rev=True,extra=''),
-      row(5,'props','Log entry · Propellers','The proper prop','Help finding the right propeller for how you run your boat, whether you fish or cruise.',
+          'svc-inj','Outboard powerhead opened up for service with wiring and orange connectors visible',rev=True),
+      row('props','Propellers','The proper <span class="acc">prop</span>','Help finding the right propeller for how you run your boat, whether you fish or cruise.',
           '<p>It’s hard to overstate how much the right propeller matters, whether you’re a tournament angler or a weekend cruiser. Your propeller is where power becomes performance. We’ll help you understand the basics of prop design and pick the one that suits how you run your boat.</p>',
-          'svc-prop','Pair of stainless steel boat propellers on display in the shop'),
-      row(6,'electronics','Log entry · Rigging','Electronics &amp; rigging','Installs for Garmin, Humminbird, Lowrance and Fusion electronics, Power-Pole anchors and trolling motors.',
+          'svc-prop','Pair of stainless steel boat propellers on display in the shop',tape=True),
+      row('electronics','Rigging','Electronics &amp; <span class="acc">rigging</span>','Installs for Garmin, Humminbird, Lowrance and Fusion electronics, Power-Pole anchors and trolling motors.',
           '<p>We’re an authorized Power-Pole warranty and service center and an authorized dealer for Lowrance, Humminbird and Minn Kota.</p>'+pills(['Garmin','Humminbird','Lowrance','Fusion','Power-Pole','Minn Kota']),
-          'svc-elec','Boaters at the helm of a center-console boat on the water',rev=True,extra=''),
+          'svc-elec','Boaters at the helm of a center-console boat on the water',rev=True),
     ])
-    shop = '<article class="fr" id="shop" data-r><figure class="fr-ph"><span class="fr-no">Log 07</span><img src="assets/img/storefront-800.webp" alt="Isle of Palms Marine storefront on US Highway 17" width="800" height="600" loading="lazy" decoding="async"></figure>' \
-      '<div class="fr-tx"><p class="lk">Log entry · While you’re here</p><h2>Hull, shine &amp; parts</h2><p class="fr-lead">A few more things we take care of while your boat is in the shop.</p>' \
+    shop = '<article class="fr" id="shop" data-r><figure class="fr-ph tape"><img src="assets/img/storefront-800.webp" alt="Isle of Palms Marine storefront on US Highway 17" width="800" height="600" loading="lazy" decoding="async"></figure>' \
+      '<div class="fr-tx"><p class="kick">While you’re here</p><h2>Hull, shine <span class="acc">&amp; parts</span></h2><p class="fr-lead">A few more things we take care of while your boat is in the shop.</p>' \
       '<dl class="fl"><div id="fiberglass"><dt>Fiberglass &amp; gelcoat</dt><dd>Dings, cracks and chips can be repaired while your boat is in for service. Ask us to take a look.</dd></div>' \
       '<div id="detailing"><dt>Detailing</dt><dd>Have your boat detailed while it’s with us, so it comes back looking as good as it runs.</dd></div>' \
       '<div id="parts"><dt>Parts &amp; accessories</dt><dd>Parts, batteries, electronics and trailers. We carry parts and accessories and order what we don’t have on hand. We sell Interstate Batteries (sales and warranty replacement) and Costa, and can order Road King, Continental and Magic Tilt trailers. Call for a quote.</dd></div></dl>' \
       '<div class="fr-act">' + BOOK + '</div></div></article>'
     jump = ''.join(f'<a href="#{sid}">{lbl}</a>' for sid,lbl in [('maintenance','Maintenance'),('diagnostics','Diagnostics'),('repower','Repower'),('injectors','Fuel injectors'),('props','Props'),('electronics','Electronics'),('fiberglass','Fiberglass'),('detailing','Detailing'),('parts','Parts')])
-    brands = ''.join(f'<li style="--c:{c}"><b>{b}</b></li>' for b,c in [('Mercury','#e8eef2'),('MerCruiser','#ff8a4f'),('Yamaha','#7fb0ff'),('Volvo Penta','#2EC4C0')])
+    brands = ''.join(f'<span>{b}</span><span>{w}</span>' for b,w in [('Mercury','service'),('MerCruiser','repowers'),('Yamaha','parts'),('Volvo Penta','tune-ups')]*2)
     slides=[['Yamaha 60','In the showroom','Service it here, too']]
-    body=f'''{header('services.html')}<main id="main">{phero('Marine <span class="acc">services.</span>','A full-service boat shop for Mercury, MerCruiser, Yamaha and Volvo Penta engines: maintenance, diagnostics, repowers, rigging and repairs.',[('index.html','Home'),('services.html','Services')],wo(['y60'],slides,stamp='Factory trained'),wave='#061B2A')}
-<div class="svx"><section class="svx-in"><div class="wrap"><div class="svx-head" data-r><p class="lk">What we do</p><h2>One shop. Every service.</h2><p class="svx-lead">We perform routine maintenance, troubleshoot and fix running issues, repower, install electronics, Power-Poles and trolling motors, find the right prop, repair fiberglass and gelcoat, and detail boats.</p><p class="jump" aria-label="Jump to a service">{jump}</p></div>
+    body=f'''{header('services.html')}<main id="main">{phero('Marine <span class="acc">services.</span>','A full-service boat shop for Mercury, MerCruiser, Yamaha and Volvo Penta engines: maintenance, diagnostics, repowers, rigging and repairs.',[('index.html','Home'),('services.html','Services')],wo(['y60'],slides,stamp='Factory trained'))}
+<section class="sec chart sv-in"><div class="wrap"><div class="sh" data-r><p class="kick">What we do</p><h2>One shop. <span class="acc">Every service.</span></h2><p class="lead">We perform routine maintenance, troubleshoot and fix running issues, repower, install electronics, Power-Poles and trolling motors, find the right prop, repair fiberglass and gelcoat, and detail boats.</p><p class="jump" aria-label="Jump to a service">{jump}</p></div>
 <div class="rows">{rows}{shop}</div></div></section>
-<section class="svx-br" aria-label="Authorized brands"><div class="wrap"><p class="lk">Authorized dealer and service</p><ul>{brands}</ul></div></section>
-<section class="svx-cta" aria-labelledby="cta-h"><div class="wrap" data-r><p class="lk">Final waypoint · Dock here</p><h2 id="cta-h">Get back on the water.</h2><p class="svx-lead">Call the shop to set up service, ask about a repower or check on parts. Or stop by on US-17 in Green Cove Springs, Monday to Friday, 8 AM to 5 PM.</p>
-<div class="fr-act"><a class="pill" href="{TEL}">{ic("phone")}Call {PHONE}</a><a class="pill ghost" href="contact.html">Request service</a><a class="pill ghost" href="{DIR}" target="_blank" rel="noopener">{ic("pin")}Get directions</a></div></div></section></div></main>'''
+<section class="flagband sand brands" aria-label="Authorized brands"><div class="flags" aria-hidden="true">{''.join(f'<i class="f{(i%8)+1}"></i>' for i in range(80))}</div>
+<div class="mq" aria-hidden="true">{brands}</div><p class="sr">Authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealer and service center.</p></section>
+{cta('Service')}</main>'''
     write('services.html', head and h+body+footer())
 
 def repower():
@@ -338,7 +338,7 @@ def about():
 <p class="lead">Isle of Palms Marine is an authorized Mercury, MerCruiser, Yamaha and Volvo Penta dealership serving the Green Cove Springs area. We’ve been in operation since 2001, and we’re happy to still have customers from our very first year.</p>
 <p>We carry new and pre-owned inventory. When you’re ready to invest in a new motor, our friendly and knowledgeable sales, financing, service and parts teams make sure your experience is outstanding, from helping you choose to ongoing maintenance and customization.</p>
 <p>We value the chance to build a long-term relationship with every customer, and we do it by giving you the best customer service we can.</p></div>
-<div class="collage" aria-label="Shop photos"><figure class="snap tape" data-r>{img('storefront-800.webp','The Isle of Palms Marine building on US-17',800,600)}<figcaption>3265 US-17</figcaption></figure><figure class="snap" data-r style="--d:1">{img('yamaha-2stroke.webp','Yamaha outboard in front of Mercury CSI award banners',206,206)}<figcaption>CSI winners</figcaption></figure><figure class="snap tape" data-r style="--d:2">{img('front-door.webp','Store entrance with hours on the door',206,206)}<figcaption>Mon–Fri 8 to 5</figcaption></figure></div></div></section>
+<div class="collage" aria-label="Shop photos"><figure class="snap tape" data-r>{img('storefront-800.webp','The Isle of Palms Marine building on US-17',800,600)}</figure><figure class="snap" data-r style="--d:1">{img('yamaha-2stroke.webp','Yamaha outboard in front of Mercury CSI award banners',206,206)}</figure><figure class="snap tape" data-r style="--d:2">{img('front-door.webp','Store entrance with hours on the door',206,206)}</figure></div></div></section>
 <section class="sec seab"><div class="wrap">{sh('The Three T’s','Talent. Technique. <span class="acc">Tools.</span>')}
 <div class="tags">{''.join(f'<div class="tag" style="--c:{c}" data-r><span class="no">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n,t,d,c in [('T 01','Talent','Factory-trained technicians with more than 85 years of combined experience.','var(--orange)'),('T 02','Technique','A Mercury CSI Award–winning, customer-nominated service team.','var(--aqua)'),('T 03','Tools','Factory diagnostic systems and a point-of-use tool wall that covers nearly half the shop.','var(--palm)')])}</div></div></section>
 <section class="sec sand"><div class="wrap"><div class="dials" style="margin-top:0">{dial(2001,'Open since',.82,'var(--orange)',frm=1980)}{dial(85,'Years combined experience',.72,'var(--aqua)',s='+')}{dial(4,'Engine brands we’re authorized for',.6,'var(--palm)')}{dial(4.7,'Stars on Google',.94,'var(--buoy)')}</div></div></section>
@@ -370,11 +370,11 @@ def gallery():
        ('showroom','mercury-portables.webp','Three Mercury portable outboards, 25, 20 and 15 hp',825,1100,'Mercury portables','-.5deg','mercury-portables-600.webp')]
     def gfig(c,f,alt,w,hh,cap,r,small):
         ss=f' srcset="assets/img/{small} 600w, assets/img/{f} {w}w" sizes="(max-width:520px) 92vw, (max-width:900px) 46vw, 380px"' if small else ''
-        return f'<figure data-c="{c}" style="--r:{r}" data-r><button type="button" aria-label="Open photo: {e(cap)}">{img(f,alt,w,hh,full=f).replace(">",ss+">",1)}</button><figcaption>{cap}</figcaption></figure>'
+        return f'<figure data-c="{c}" style="--r:{r}" data-r><button type="button" aria-label="Open photo: {e(cap)}">{img(f,alt,w,hh,full=f).replace(">",ss+">",1)}</button></figure>'
     figs=''.join(gfig(*g) for g in G)
     body=f'''{header('gallery.html')}<main id="main">{phero('Shop <span class="acc">photos.</span>','New Yamaha and Mercury outboards on the showroom floor, open powerheads in the service bay, our Mercury CSI banners and the shop on US-17.',[('index.html','Home'),('gallery.html','Gallery')],gauge())}
 <section class="sec"><div class="wrap"><div class="filters" role="group" aria-label="Filter photos">{''.join(f'<button type="button" data-c="{c}" aria-pressed="{"true" if c=="all" else "false"}">{n}</button>' for c,n in [('all','All'),('showroom','Showroom'),('shop','Service bay'),('storefront','Storefront')])}</div><div class="gal">{figs}</div></div></section>
-<div class="tlb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><figure><img alt=""><figcaption></figcaption></figure><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
+<div class="tlb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><figure><img alt=""></figure><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
 {cta('Showroom')}</main>'''
     write('gallery.html', h+body+footer())
 
